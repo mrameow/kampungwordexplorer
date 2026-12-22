@@ -16,7 +16,7 @@ Open `index.html` (double-click it). Tap the boy or the girl on the first screen
 **Letter sounds** on the first screen plays the sound of all 26 letters.
 
 ## Word rule
-Only CVC words, with one simple sound for each letter. There are 42 words: 33 from Bubu Phonemes and 9 new ones (mud, tub, jug, fan, rug, cub, cap, pad, cab).
+Only CVC words, with one simple sound for each letter. There are 42 words: 33 from Bubu Phonemes and 9 new ones (mud, tub, jug, fan, rug, cub, cap, pad, car).
 
 ## Change the sounds
 1. Put your recordings in `my-sounds/letters` (`a.mp3`) or `my-sounds/words` (`cat.mp3`).

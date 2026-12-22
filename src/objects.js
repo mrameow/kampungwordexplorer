@@ -815,12 +815,11 @@ function pad() { /* a ring notepad with lines and a doodle */
   b.add(G.box(0.3, 0.25, 0.09), 0x2f7fb8, { p: [0, 0.03, -0.2], r: [0.9, 0, 0] });
   return done(b, 0.15, -0.14);
 }
-function cab() { /* a red and white kampung taxi */
+function car() { /* a red family car */
   const b = new Builder(), r = 0xd9402f, w = PAL.white, gl = 0x9fdcea;
-  b.add(G.rbox(2.1, 0.42, 0.95, 0.12), r, { p: [0, 0.48, 0] }); b.add(G.slab([[-0.72, 0], [0.62, 0], [0.34, 0.46], [-0.52, 0.46]], 0.72, 0.05), w, { p: [0, 0.68, 0] });
+  b.add(G.rbox(2.1, 0.42, 0.95, 0.12), r, { p: [0, 0.48, 0] }); b.add(G.slab([[-0.72, 0], [0.62, 0], [0.34, 0.46], [-0.52, 0.46]], 0.72, 0.05), r, { p: [0, 0.68, 0] });
   for (const s of [-1, 1]) { b.add(G.slab([[-0.56, 0], [-0.08, 0], [-0.08, 0.3], [-0.42, 0.3]], 0.03), gl, { p: [0, 0.76, s * 0.415] }); b.add(G.slab([[0.0, 0], [0.45, 0], [0.26, 0.3], [0.0, 0.3]], 0.03), gl, { p: [0, 0.76, s * 0.415] }); b.add(G.box(1.9, 0.09, 0.02), w, { p: [0, 0.5, s * 0.48] }); b.add(G.box(0.14, 0.04, 0.04), PAL.metal, { p: [-0.12, 0.62, s * 0.48] }); }
   b.add(G.box(0.03, 0.34, 0.62), gl, { p: [0.53, 0.93, 0], r: [0, 0, 0.54] }); for (const x of [-0.62, 0.62]) for (const z of [-0.42, 0.42]) wheel(b, x, 0.25, z, 0.25);
-  b.add(G.rbox(0.5, 0.2, 0.26, 0.05), 0xffd23a, { p: [-0.08, 1.27, 0] }); for (let i = 0; i < 4; i++) b.add(G.box(0.09, 0.08, 0.02), i % 2 ? INK : 0xfff4c0, { p: [-0.08 + (i - 1.5) * 0.09, 1.27, 0.14] });
   for (const s of [-1, 1]) { oval(b, 0xfff0a0, [1.04, 0.52, s * 0.31], [0.05, 0.09, 0.1]); oval(b, 0x8a1f18, [-1.04, 0.52, s * 0.31], [0.04, 0.07, 0.09]); } b.add(G.box(0.08, 0.1, 0.9), PAL.metal, { p: [1.05, 0.33, 0] });
   return done(b, -0.45, 0.06);
 }
@@ -832,7 +831,7 @@ function bun() {
 }
 
 export const WORD_MODELS = {
-  mud, tub, jug, fan, rug, cub, bud, cap, pad, cab, bun,
+  mud, tub, jug, fan, rug, cub, bud, cap, pad, car, bun,
   cat, bat, rat, hat, bag, pan, map, van, yam, hen, bed, pen, net, web, leg, ten, jet, pig, lip, pin, tin, bin, dog,
   pot, log, rod, mop, sun, bus, cup, bug, hut, nut,
 };
