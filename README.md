@@ -27,4 +27,4 @@ Only CVC words, with one simple sound for each letter. There are 42 words: 33 fr
 - `npm run build` builds the game. Add `-- --audio` to pack the sounds again, `-- --audio --music` to make the music again too.
 - `src/` game code: `land.js` (where places are), `places.js` (where each thing lives), `world.js`, `props.js`, `people.js`, `objects.js` (word models), `words.js`, `main.js`.
 - `bash tools/logo/make.sh <folder>` redraws the logo and icon.
-- Uses Three.js (MIT), the Andika and Baloo 2 fonts (OFL) and Kokoro voices made ahead of time (Apache 2.0).
+- Uses Three.js (MIT), the Baloo 2 font (OFL), the teacher's own font Readable (made from Azim) and Kokoro voices made ahead of time (Apache 2.0).
