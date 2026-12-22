@@ -1,5 +1,5 @@
 /* main.js — Kampung Word Explorer: read a word, walk through the village to find it, then spell it. */
-import { keepFresh, version } from './update.js';
+import { keepFresh, version } from './update.js'; import { homeButton, screenButton } from './hub.js';
 import * as THREE from 'three';
 import { clamp, lerp, hullMaterial } from './art.js';
 import { ZONES, height } from './land.js';
@@ -141,8 +141,9 @@ const corner = (L, back) => { button('btn round small', 'home', '', el('div', 'c
 function title() {
   clean(); view = 'title'; placeCast(); me.userData.pose('wave');
   const L = newLayer('title'); el('div', 'logo', '<h1><img src="logo.png" alt="Kampung Word Explorer" draggable="false"></h1>', L);
+  homeButton((tap) => { if (L.isConnected) button('btn round small', 'home', '', el('div', 'corner l', '', L), () => { A.fx('tap'); tap(); }, 'All games'); });
   const menu = el('div', 'menu', '', L), go = button('btn go', 'play', 'Play', menu, () => { A.fx('yes'); map(); }); button('btn', 'ear', 'Letter sounds', menu, practice);
-  const c = el('div', 'corner r', '', L); button('btn round small', 'book', '', c, () => openBook(0, title), 'My book'); soundButton(c); if (document.fullscreenEnabled) button('btn round small', 'full', '', c, () => { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }, 'Full screen');
+  const c = el('div', 'corner r', '', L); button('btn round small', 'book', '', c, () => openBook(0, title), 'My book'); soundButton(c); screenButton((tap) => button('btn round small', 'full', '', c, tap, 'Full screen'));
   point(onEl(go), 2.5);
 }
 function choose(n) { heroName = n; save('hero', n); A.start(); A.fx('tap'); for (const p of Object.values(kids)) p.userData.pose('idle'); placeCast(); me.userData.pose('cheer'); me.userData.look('happy'); after(1.1, () => { me.userData.pose('wave'); me.userData.look('smile'); }); }
