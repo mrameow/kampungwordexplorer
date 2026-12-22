@@ -1,6 +1,6 @@
 /* world.js — the whole kampung on a warm afternoon. */
 import * as THREE from 'three';
-import { PAL, G, Builder, toon, toonVC, toonVC2, RAMP, rng, noise2, smooth, canvasTex } from './art.js';
+import { PAL, G, Builder, softEdge, toon, toonVC, toonVC2, RAMP, rng, noise2, smooth, canvasTex } from './art.js';
 import { ZONES, height, edge, clearView, segDist, clock } from './land.js';
 import { furnish } from './places.js';
 import { windy, strip, plantGeo, crownGeo, leafTex, scatter, hut, basket, campfire, laundry, clouds } from './props.js';
@@ -96,5 +96,5 @@ export function makeKancil() {
   q(F, [0, 0.1, 0], [0.23, 0.21, 0.23]); q(W, [0, 0.03, 0.2], [0.13, 0.1, 0.16]); q(I, [0, 0.075, 0.35], [0.055, 0.04, 0.03]); for (const s of [-1, 1]) { q(F, [s * 0.2, 0.31, -0.06], [0.085, 0.17, 0.05], [0, 0, -s * 0.5]); q(0xf0a58a, [s * 0.202, 0.3, -0.025], [0.05, 0.12, 0.035], [0, 0, -s * 0.5]); q(I, [s * 0.135, 0.13, 0.155], [0.062, 0.078, 0.05]); q(0xffffff, [s * 0.125, 0.163, 0.202], [0.02, 0.024, 0.012]); q(0xf09a7a, [s * 0.165, 0.03, 0.14], [0.04, 0.025, 0.03]); } const hm = h.build({ outline: 0.007 }); hm.receiveShadow = false; head.add(hm); body.add(head);
   const legs = [[-0.086, 0.17], [0.086, 0.17], [-0.086, -0.26], [0.086, -0.26]].map(([x, z]) => { const l = new Builder(); l.add(G.cyl(0.05, 0.034, 0.42, 8), F, { p: [0, -0.2, 0] }); l.add(G.cyl(0.04, 0.05, 0.08, 8), I, { p: [0, -0.42, 0.01] }); const g = new THREE.Group(); g.add(l.build({ outline: 0.009 })); g.position.set(x, 0.46, z); body.add(g); return g; });
   root.scale.setScalar(1.25); root.userData = { run: false, hop: 0, tick(t, dt) { const u = root.userData, k = Math.min(1, dt * 14), s = Math.sin(t * 16); legs.forEach((l, i) => { const a = u.run ? s * (i % 3 ? -0.8 : 0.8) : 0; l.rotation.x += (a - l.rotation.x) * k; }); u.hop = Math.max(0, u.hop - dt); body.position.y = u.run ? Math.abs(Math.cos(t * 16)) * 0.09 : u.hop ? Math.abs(Math.sin(t * 8)) * 0.35 : 0; head.rotation.x = Math.sin(t * 1.7) * 0.06; head.rotation.z = Math.sin(t * 0.9) * 0.1; } };
-  root.traverse(m => { if (m.userData.hull) m.castShadow = true; }); return root;
+  root.traverse(m => { if (m.userData.hull) m.castShadow = true; }); return softEdge(root, 1.3);
 }

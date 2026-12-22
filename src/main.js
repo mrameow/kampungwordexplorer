@@ -1,4 +1,5 @@
 /* main.js — Kampung Word Explorer: read a word, walk through the village to find it, then spell it. */
+import { keepFresh, version } from './update.js';
 import * as THREE from 'three';
 import { clamp, lerp, hullMaterial } from './art.js';
 import { ZONES, height } from './land.js';
@@ -22,8 +23,8 @@ let heroName = load('hero', 'girl') === 'boy' ? 'boy' : 'girl';
 const $ = (q, r = document) => r.querySelector(q), ui = $('#ui');
 function el(tag, cls = '', html = '', parent = ui) { const e = document.createElement(tag); e.className = cls; e.innerHTML = html; if (parent) parent.append(e); return e; }
 function button(cls, icon, text, parent, fn, name = text) { const b = el('button', cls, (icon ? `<i>${ICON[icon]}</i>` : '') + (text ? `<span>${text}</span>` : ''), parent); b.setAttribute('aria-label', name); b.addEventListener('click', (e) => { A.start(); idle = 0; fn(e, b); }); return b; }
-let layer = null;
-function newLayer(cls) { if (layer) layer.remove(); layer = el('div', 'layer ' + cls); ui.prepend(layer); return layer; }
+let layer = null, lookForNew = () => {};
+function newLayer(cls) { if (layer) layer.remove(); layer = el('div', 'layer ' + cls); ui.prepend(layer); if (cls === 'title') { el('div', 'ver', 'v' + version, layer); lookForNew(); } return layer; }
 
 /* ---------- three.js ---------- */
 const canvas = $('#view'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, stencil: true, powerPreference: 'high-performance' });
@@ -261,4 +262,4 @@ function frame(ms) {
 }
 document.fonts.load('700 40px Andika').catch(() => {}).then(() => { resize(); title(); step(0.016); renderer.render(scene, cam); requestAnimationFrame(frame); const l = $('#load'); l.style.opacity = 0; setTimeout(() => l.remove(), 600); });
 if (TEST) window.__ft = { VIEWS, step: (s) => { for (let t = 0; t < s; t += 0.03) step(0.03); renderer.render(scene, cam); }, snap: () => { moveCam(0, true); step(0.01); renderer.render(scene, cam); }, info: () => renderer.info.render, get game() { return game; }, get view() { return view; }, get walk() { return walk; }, A, tapThing, start, finish, map, title, practice, openBook, book, project, get me() { return me; }, kancil, ALL_WORDS, PLACES, bubble, scene, cam };
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');
+lookForNew = keepFresh(() => !!layer && layer.classList.contains('title'));
