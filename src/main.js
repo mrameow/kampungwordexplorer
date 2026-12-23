@@ -233,7 +233,7 @@ function keep() {
 function finish() {
   const { i, p, slips } = game, got = slips <= 1 ? 3 : slips <= 3 ? 2 : 1; stars[p.id] = Math.max(stars[p.id] || 0, got); save('stars', stars); clean(); view = 'camp'; placeCast(); for (const k of Object.values(kids)) { k.userData.pose('cheer'); k.userData.look('happy'); } kancil.userData.hop = 6; moveCam(0, true); A.fx('win');
   const L = newLayer('end'), s = el('div', 'stars', ICON.star.repeat(3), L), row = el('div', 'row', '', L); [...s.children].slice(0, got).forEach((e, q) => after(0.5 + q * 0.4, () => { e.classList.add('on'); A.fx('star'); })); bits.stars(0, 2.6, 0.6, 60); after(0.9, () => bits.stars(-1.4, 2.9, 0.6, 40)); after(1.6, () => bits.stars(1.4, 2.9, 0.6, 40));
-  after(1.4, () => { button('btn round', 'again', '', row, () => { A.fx('tap'); start(i); }, 'Again'); button('btn round', 'book', '', row, () => openBook(i, map), 'My book'); const b = button('btn go', 'next', 'Next', row, () => { A.fx('tap'); map(); }); point(onEl(b), 2.5); });
+  after(1.4, () => { button('btn round', 'again', '', row, () => { A.fx('tap'); start(i); }, 'Again'); button('btn round', 'book', '', row, () => openBook(i, map), 'My book'); const b = button('btn go', 'next', 'Next', row, () => { A.fx('tap'); map(); }); b.dataset.back = ''; point(onEl(b), 2.5); });
 }
 
 /* ---------- touch ---------- */
