@@ -1,5 +1,5 @@
 /* main.js — Kampung Word Explorer: read a word, walk through the village to find it, then spell it. */
-import { keepFresh, version } from './update.js'; import { homeButton, screenButton } from './hub.js';
+import { keepFresh, version } from './update.js'; import { homeButton, screenButton } from './hub.js'; import * as W from './who.js';
 import * as THREE from 'three';
 import { clamp, lerp, hullMaterial } from './art.js';
 import { ZONES, height } from './land.js';
@@ -14,10 +14,11 @@ import * as A from './audio.js';
 
 /* ---------- saved progress ---------- */
 const TEST = location.search === '?test'; /* testing never touches a child's progress */
-const load = (k, d) => { if (TEST) return d; try { return JSON.parse(localStorage.getItem('kampung3d-' + k)) ?? d; } catch (e) { return d; } };
-const save = (k, v) => { if (TEST) return; try { localStorage.setItem('kampung3d-' + k, JSON.stringify(v)); } catch (e) { /* private window: play without saving */ } };
-const stars = Object.assign({}, load('stars', {})), book = new Set([].concat(load('book', [])).filter(w => ALL_WORDS.includes(w)));
-let heroName = load('hero', 'girl') === 'boy' ? 'boy' : 'girl';
+/* each pupil has their own (who.js) */
+const load = (k, d) => W.load('kampung3d-' + k, d), save = (k, v) => { W.save('kampung3d-' + k, v); count(); };
+const stars = {}, book = new Set(), count = () => W.prize('kampungwordexplorer', book.size, ALL_WORDS.length, 'words'); let heroName = 'girl';
+function mine() { for (const k in stars) delete stars[k]; Object.assign(stars, load('stars', {})); book.clear(); [].concat(load('book', [])).forEach(w => ALL_WORDS.includes(w) && book.add(w)); heroName = load('hero', 'girl') === 'boy' ? 'boy' : 'girl'; if (W.now()) count(); }
+mine(); W.setup({ sound: (k) => { A.start(); A.fx(k === 'yes' ? 'yes' : 'tap'); }, changed() { mine(); title(); } });
 
 /* ---------- page ---------- */
 const $ = (q, r = document) => r.querySelector(q), ui = $('#ui');
@@ -142,8 +143,8 @@ function title() {
   clean(); view = 'title'; placeCast(); me.userData.pose('wave');
   const L = newLayer('title'); el('div', 'logo', '<h1><img src="logo.png" alt="Kampung Word Explorer" draggable="false"></h1>', L);
   homeButton((tap) => { if (L.isConnected) button('btn round small', 'home', '', el('div', 'corner l', '', L), () => { A.fx('tap'); tap(); }, 'All games'); });
-  const menu = el('div', 'menu', '', L), go = button('btn go', 'play', 'Play', menu, () => { A.fx('yes'); map(); }); button('btn', 'ear', 'Letter sounds', menu, practice);
-  const c = el('div', 'corner r', '', L); button('btn round small', 'book', '', c, () => openBook(0, title), 'My book'); soundButton(c); screenButton((tap) => button('btn round small', 'full', '', c, tap, 'Full screen'));
+  const menu = el('div', 'menu', '', L), go = button('btn go', 'play', 'Play', menu, () => { A.fx('yes'); W.need(map); }); button('btn', 'ear', 'Letter sounds', menu, practice);
+  W.chip(L); const c = el('div', 'corner r', '', L); button('btn round small', 'book', '', c, () => openBook(0, title), 'My book'); soundButton(c); screenButton((tap) => button('btn round small', 'full', '', c, tap, 'Full screen'));
   point(onEl(go), 2.5);
 }
 function choose(n) { heroName = n; save('hero', n); A.start(); A.fx('tap'); for (const p of Object.values(kids)) p.userData.pose('idle'); placeCast(); me.userData.pose('cheer'); me.userData.look('happy'); after(1.1, () => { me.userData.pose('wave'); me.userData.look('smile'); }); }
@@ -257,10 +258,10 @@ function step(dt) {
   overlay();
 }
 function frame(ms) {
-  requestAnimationFrame(frame); const raw = (ms - last) / 1000 || 0; last = ms; step(Math.min(raw, 0.05)); renderer.render(scene, cam);
+  requestAnimationFrame(frame); if (W.isOpen()) { last = ms; return; } const raw = (ms - last) / 1000 || 0; last = ms; step(Math.min(raw, 0.05)); renderer.render(scene, cam);
   /* weak phone: draw fewer pixels, then drop shadows */
   if (raw < 0.5 && ++frames > 60) { slow += raw > 0.03 ? 1 : 0; if (frames > 150) { if (slow > 45) { if (dpr > 0.8) { dpr = Math.max(0.75, dpr - 0.35); renderer.setPixelRatio(dpr); renderer.setSize(innerWidth, innerHeight, false); } else if (world.sun.castShadow) world.sun.castShadow = false; else world.lite(); } frames = 60; slow = 0; } }
 }
 document.fonts.load('700 40px Readable').catch(() => {}).then(() => { resize(); title(); step(0.016); renderer.render(scene, cam); requestAnimationFrame(frame); const l = $('#load'); l.style.opacity = 0; setTimeout(() => l.remove(), 600); });
 if (TEST) window.__ft = { VIEWS, step: (s) => { for (let t = 0; t < s; t += 0.03) step(0.03); renderer.render(scene, cam); }, snap: () => { moveCam(0, true); step(0.01); renderer.render(scene, cam); }, info: () => renderer.info.render, get game() { return game; }, get view() { return view; }, get walk() { return walk; }, A, tapThing, start, finish, map, title, practice, openBook, book, project, get me() { return me; }, kancil, ALL_WORDS, PLACES, bubble, scene, cam };
-lookForNew = keepFresh(() => !!layer && layer.classList.contains('title'));
+lookForNew = keepFresh(() => !!layer && layer.classList.contains('title') && !W.isOpen());
